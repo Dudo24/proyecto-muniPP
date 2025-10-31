@@ -1,4 +1,4 @@
-# proyecto-muniPP
+# Proyecto-muniPP
 
 Este es un proyecto monorepo que integra un frontend desarrollado con Next.js y un backend construido con Laravel. El objetivo es proporcionar una plataforma robusta y escalable para la gestión de [describe brevemente el propósito del proyecto, ej: servicios municipales, información ciudadana, etc.].
 
