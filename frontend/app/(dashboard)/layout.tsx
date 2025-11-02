@@ -1,10 +1,9 @@
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <body>
-        <nav>Dashboard Nav</nav>
-        {children}
-      </body>
-    </html>
-  );
+import type React from "react"
+
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return <>{children}</>
 }
