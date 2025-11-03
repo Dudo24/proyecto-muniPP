@@ -1,15 +1,17 @@
 # Proyecto-muniPP
 
-Este es un proyecto monorepo que integra un frontend desarrollado con Next.js y un backend construido con Laravel. El objetivo es proporcionar una plataforma robusta y escalable para la gestión de [describe brevemente el propósito del proyecto, ej: servicios municipales, información ciudadana, etc.].
+Este es un proyecto monorepo que integra un frontend desarrollado con Vite + React y un backend construido con Laravel. El objetivo es proporcionar una plataforma robusta y escalable para la gestión de servicios municipales y control domótico.
 
 ## Tecnologías Utilizadas
 
 ### Frontend
 
-*   **Next.js**: 16.0.1
-*   **React**: 19.2.0
+*   **Vite**: 7.x
+*   **React**: 19.x
 *   **Tailwind CSS**: 4.x
 *   **TypeScript**
+*   **Framer Motion**: Para animaciones fluidas
+*   **Lucide React**: Para iconografía moderna
 
 ### Backend
 
@@ -26,7 +28,15 @@ proyecto-muniPP/
 ├── .gitignore             # Archivos y directorios a ignorar por Git
 ├── README.md              # Este archivo
 ├── backend/               # Aplicación Laravel (Backend)
-└── frontend/              # Aplicación Next.js (Frontend)
+└── frontend/              # Aplicación Vite + React (Frontend)
+    ├── src/
+    │   ├── components/    # Componentes React reutilizables
+    │   ├── hooks/        # Custom React Hooks
+    │   ├── pages/        # Páginas de la aplicación
+    │   ├── services/     # Servicios y llamadas API
+    │   ├── styles/       # Estilos globales y utilidades CSS
+    │   └── utils/        # Funciones de utilidad
+    └── public/           # Archivos estáticos
 ```
 
 ## Guía de Configuración y Levantamiento
@@ -49,24 +59,28 @@ git clone [URL_DEL_REPOSITORIO]
 cd proyecto-muniPP
 ```
 
-### 2. Configuración del Frontend (Next.js)
+### 2. Configuración del Frontend (Vite + React)
 
 Navega a la carpeta `frontend` e instala las dependencias:
 
 ```bash
 cd frontend
-npm install  # o yarn install
+npm install
 ```
 
-Crea un archivo `.env.local` en la carpeta `frontend` y configura las variables de entorno necesarias (ej: `NEXT_PUBLIC_API_URL=http://localhost:8000/api`).
+Crea un archivo `.env` en la carpeta `frontend` y configura las variables de entorno necesarias:
+
+```env
+VITE_API_URL=http://localhost:8000/api
+```
 
 Para iniciar el servidor de desarrollo del frontend:
 
 ```bash
-npm run dev  # o yarn dev
+npm run dev
 ```
 
-El frontend estará disponible en `http://localhost:3000` (o el puerto configurado por Next.js).
+El frontend estará disponible en `http://localhost:5173` (puerto por defecto de Vite)
 
 ### 3. Configuración del Backend (Laravel)
 
