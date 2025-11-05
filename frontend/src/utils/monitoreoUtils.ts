@@ -14,7 +14,6 @@ import {
   Grid2X2,
   LightbulbIcon,
 } from "lucide-react"
-import type { Transition } from "framer-motion"
 
 /* ===========================================================
    📦 Dispositivos de Seguridad
@@ -67,34 +66,3 @@ export const getGlobalIndex = (page: number, index: number) =>
     : page === 2
     ? devicesPage1.length + index
     : devicesPage1.length + devicesPage2.length + index
-
-/* ===========================================================
-   🪄 Animaciones
-   =========================================================== */
-export const pageVariants = {
-  initial: { opacity: 0, x: 20 },
-  animate: { opacity: 1, x: 0 },
-  exit: { opacity: 0, x: -20 },
-}
-
-export const panelVariants = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -20 },
-}
-
-export const panelTransition: Transition = {
-  duration: 0.4,
-  ease: [0.4, 0, 0.2, 1],
-}
-
-export const systemCardVariants = {
-  initial: { opacity: 0, height: 0, marginBottom: 0 },
-  animate: { opacity: 1, height: "auto", marginBottom: 16 },
-  exit: { opacity: 0, height: 0, marginBottom: 0 },
-}
-
-export const systemCardTransition: Transition = {
-  duration: 0.4,
-  ease: [0.4, 0, 0.2, 1],
-}

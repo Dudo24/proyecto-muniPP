@@ -1,6 +1,6 @@
 "use client"
 
-import { Settings, Globe, Bell, Mic } from "lucide-react"
+import { Settings, Globe, Bell } from "lucide-react"
 import SimpleCard from "../components/UI/Card"
 import Perfil from "../components/UI/Perfil"
 import Modal from "../components/UI/Modal"
@@ -26,9 +26,6 @@ export default function Configuracion() {
     setModalLanguage,
     modalTimezone,
     setModalTimezone,
-    isListening,
-    transcript,
-    statusMessage,
     handleEditProfile,
     handleSaveProfile,
     currentStep,
@@ -36,12 +33,7 @@ export default function Configuracion() {
     newMember,
     setNewMember,
     errorMessage,
-    voiceConfirmed,
-    faceDetected,
     handleAccountStep,
-    handleVoiceRecognitionEnhanced,
-    handleFaceDetection,
-    handleFinalizeMember,
   } = useConfiguracion()
 
   return (
@@ -211,94 +203,6 @@ export default function Configuracion() {
                 >
                   Registrar usuario
                 </button>
-              </div>
-            </div>
-          )}
-
-          {/* Paso 2: Voz */}
-          {currentStep === 2 && (
-            <div className="flex flex-col items-center gap-4">
-              <p className="text-sm text-slate-400 text-center">
-                Di la siguiente frase para registrar tu voz:
-              </p>
-              <p className="text-blue-400 font-semibold text-center text-lg">
-                “Murphy soy parte del hogar”
-              </p>
-
-              <button
-                onClick={handleVoiceRecognitionEnhanced}
-                className={`flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-white transition-all ${
-                  isListening ? "bg-red-600 animate-pulse cursor-not-allowed" : "bg-blue-600 hover:bg-blue-700"
-                }`}
-                disabled={isListening}
-              >
-                <Mic className="w-4 h-4" />
-                {isListening ? "Escuchando..." : "Iniciar escucha"}
-              </button>
-
-              {statusMessage && (
-                <p className="text-sm text-slate-300 text-center">{statusMessage}</p>
-              )}
-              {transcript && (
-                <p className="text-sm text-slate-400 text-center italic">
-                  🗣️ Detectado: "{transcript}"
-                </p>
-              )}
-
-              {voiceConfirmed && (
-                <div className="flex justify-end w-full">
-                  <button
-                    onClick={() => setCurrentStep(3)}
-                    className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-sm"
-                  >
-                    Continuar
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Paso 3: Rostro */}
-          {currentStep === 3 && (
-            <div className="space-y-4 text-center">
-              <p className="text-sm text-slate-400">
-                Usa la cámara para registrar el rostro del nuevo familiar.
-              </p>
-
-              <div className="bg-slate-800 border border-slate-700 rounded-xl w-full h-48 flex items-center justify-center">
-                <span className="text-slate-500 text-sm">📷 Vista previa de cámara</span>
-              </div>
-
-              {!faceDetected && (
-                <button
-                  onClick={handleFaceDetection}
-                  className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-sm"
-                >
-                  Escanear rostro
-                </button>
-              )}
-
-              {faceDetected && (
-                <p className="text-green-400 text-sm font-medium">
-                  Rostro detectado correctamente ✅
-                </p>
-              )}
-
-              <div className="flex justify-end gap-3">
-                <button
-                  onClick={() => setIsAddMemberModalOpen(false)}
-                  className="px-4 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm"
-                >
-                  Cancelar
-                </button>
-                {faceDetected && (
-                  <button
-                    onClick={handleFinalizeMember}
-                    className="px-4 py-2 rounded-lg bg-green-600 hover:bg-green-700 text-sm"
-                  >
-                    Finalizar registro
-                  </button>
-                )}
               </div>
             </div>
           )}

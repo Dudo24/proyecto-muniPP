@@ -13,7 +13,3 @@ export const initialNotifications: Notification[] = [
 export function removeNotification(list: Notification[], id: number) {
   return list.filter((n) => n.id !== id)
 }
-
-export function clearNotifications() {
-  return [] as Notification[]
-}

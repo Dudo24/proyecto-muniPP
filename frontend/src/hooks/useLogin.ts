@@ -1,61 +1,46 @@
-"use client";
-import { useState, useCallback } from "react";
-import { useThemeByTime } from "./useThemeByTime";
+"use client"
 
-export type ThemeMode = "day" | "afternoon" | "night";
+import type React from "react"
 
-export function useLogin(onLogin: () => void, login: (username: string, password: string) => Promise<void>) {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [showDoorTransition, setShowDoorTransition] = useState(false);
-  const { theme: themeByTime } = useThemeByTime() as { theme: ThemeMode };
+import { useState } from "react"
 
-  const handleLogin = useCallback(
-    async (e?: React.FormEvent) => {
-      e?.preventDefault();
+export const useLogin = () => {
+  const [username, setUsername] = useState("")
+  const [password, setPassword] = useState("")
+  const [showPassword, setShowPassword] = useState(false)
+  const [error, setError] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const [showDoorTransition, setShowDoorTransition] = useState(false)
 
-      if (!username || !password) {
-        setError("⚠ Por favor ingrese usuario y contraseña");
-        return;
-      }
+  const handleLogin = async () => {
+    if (!username.trim() || !password.trim()) {
+      setError("Por favor complete todos los campos")
+      return
+    }
 
-      setError("");
-      setIsLoading(true);
+    setError("")
+    setIsLoading(true)
+    setShowDoorTransition(true)
 
-      try {
-        // Llamada a la función de login real del backend
-        await login(username, password);
-        console.log("✅ Inicio de sesión exitoso con backend");
-        setShowDoorTransition(true);
+    try {
+      // Aquí irá tu lógica de autenticación
+      await new Promise((resolve) => setTimeout(resolve, 2000))
 
-        // Inicia efecto de zoom o animación
-        setTimeout(() => {
-          console.log("🔵 Iniciando zoom...");
-        }, 2600);
+      // Simular redirección al dashboard
+      console.log("Login exitoso para usuario:", username)
+    } catch (err) {
+      setError("Error al autenticar. Intente nuevamente.")
+      setShowDoorTransition(false)
+    } finally {
+      setIsLoading(false)
+    }
+  }
 
-        // Termina animación → login final
-        setTimeout(() => {
-          console.log("🟢 Ejecutando onLogin()");
-          onLogin(); // <-- Este sí viene del App.tsx
-        }, 4000);
-      } catch (error: any) {
-        setError(error.message || "⌀ Usuario o contraseña incorrectos");
-      } finally {
-        setIsLoading(false);
-      }
-    },
-    [username, password, onLogin, login]
-  );
-
-  const handleKeyPress = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === "Enter" && !isLoading) handleLogin();
-    },
-    [isLoading, handleLogin]
-  );
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !isLoading) {
+      handleLogin()
+    }
+  }
 
   return {
     username,
@@ -67,8 +52,8 @@ export function useLogin(onLogin: () => void, login: (username: string, password
     error,
     isLoading,
     showDoorTransition,
-    themeByTime,
     handleLogin,
     handleKeyPress,
-  };
+  }
 }
+

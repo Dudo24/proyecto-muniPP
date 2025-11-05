@@ -120,17 +120,6 @@ php artisan serve
 
 El backend estará disponible en `http://localhost:8000` (o el puerto configurado por Laravel).
 
-## Arquitectura de Paquetes (Frontend - Next.js)
-
-La aplicación Next.js está organizada de la siguiente manera:
-
-*   `app/`: Contiene las rutas de la aplicación, incluyendo rutas anidadas (`(auth)`, `(dashboard)`) y rutas de API (`api/`).
-*   `components/`: Componentes React reutilizables (ej: `Button.tsx`).
-*   `hooks/`: Custom React Hooks para lógica reutilizable (ej: `useAuth.ts`).
-*   `lib/`: Funciones de utilidad y lógica de negocio (ej: `utils.ts`).
-*   `public/`: Archivos estáticos como imágenes y fuentes (ej: `images/`).
-*   `styles/`: Archivos CSS globales y personalizados (ej: `globals.css`, `custom.css`).
-*   `types/`: Definiciones de tipos de TypeScript (ej: `index.d.ts`).
 
 ## Arquitectura de Paquetes (Backend - Laravel)
 

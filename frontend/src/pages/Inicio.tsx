@@ -1,6 +1,6 @@
 "use client";
-import { Home, Bell, X, Activity, Lightbulb, Thermometer, Plug, MapPin, Zap } from "lucide-react";
-import AnimatedClockWidget from "../components/widgets/AnimatedClockWidget";
+import { Home, Bell, X, Activity, Lightbulb, Thermometer, Plug } from "lucide-react";
+import AnimatedClockWidget from "../components/widgets/AnimatedClockWidget"; //npm install deoendencias
 import SimpleCard from "../components/UI/Card";
 // utils (solo lógica)
 import { generateSparklinePoints, donutParams } from "../utils/chatUtils";
@@ -237,33 +237,7 @@ export default function Inicio({
           <h3 className="text-xl md:text-2xl font-semibold text-slate-200 font-inter tracking-tight">Dispositivos</h3>
           <div className="flex-1 h-px bg-gradient-to-r from-slate-600/50 to-transparent" />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-          {devices.map((device, i) => (
-            <SimpleCard key={i} className="p-4 md:p-6 hover:scale-[1.02] transition-all duration-300 group relative overflow-hidden border-0 bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm">
-              <div className={`absolute top-4 right-4 w-3 h-3 rounded-full transition-all duration-300 ${device.on ? "bg-green-500 shadow-lg shadow-green-500/50 animate-pulse" : "bg-red-500/70 shadow-lg shadow-red-500/30"}`} />
-              <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ${device.on ? "bg-gradient-to-br from-green-500/5 to-emerald-500/5" : "bg-gradient-to-br from-red-500/5 to-rose-500/5"}`} />
-              <div className="relative space-y-4">
-                <div className="flex items-start gap-3 md:gap-4">
-                  <div className={`p-2 md:p-3 rounded-xl transition-all duration-300 backdrop-blur-sm ${device.on ? "bg-gradient-to-br from-green-500/20 to-emerald-500/20 group-hover:from-green-500/30 group-hover:to-emerald-500/30" : "bg-gradient-to-br from-slate-600/20 to-slate-700/20 group-hover:from-slate-600/30 group-hover:to-slate-700/30"}`}>
-                    {renderIcon(device.name)}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="text-base md:text-lg font-semibold text-slate-200 group-hover:text-white transition-colors duration-300 truncate font-inter">{device.name}</h3>
-                    <p className={`text-sm font-medium transition-colors duration-300 ${device.on ? "text-green-400" : "text-red-400"}`}>{device.on ? "Encendido" : "Apagado"}</p>
-                  </div>
-                </div>
-                <div className="space-y-3 pl-4 border-l-2 border-slate-600/30 group-hover:border-slate-500/50 transition-colors duration-300">
-                  {device.location && <div className="flex items-center gap-2 text-xs text-slate-400 group-hover:text-slate-300 transition-colors"><MapPin className="w-3.5 h-3.5" />{device.location}</div>}
-                  <div className="flex items-center gap-2 text-xs text-slate-400 group-hover:text-slate-300 transition-colors"><Zap className="w-3.5 h-3.5" />{device.power}</div>
-                </div>
-              </div>
-            </SimpleCard>
-          ))}
-        </div>
       </div>
-
-      {/* MiniChat flotante */}
-      <MiniChat />
     </div>
   );
 }
