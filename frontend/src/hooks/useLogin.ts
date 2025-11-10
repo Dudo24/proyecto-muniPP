@@ -15,7 +15,7 @@ export const useLogin = () => {
   const handleLogin = async () => {
     if (!username.trim() || !password.trim()) {
       setError("Por favor complete todos los campos")
-      return
+      return { success: false, accountType: null }
     }
 
     setError("")
@@ -26,13 +26,17 @@ export const useLogin = () => {
       // Aquí irá tu lógica de autenticación
       await new Promise((resolve) => setTimeout(resolve, 2000))
 
-      // Simular redirección al dashboard
-      console.log("Login exitoso para usuario:", username)
-    } catch (err) {
-      setError("Error al autenticar. Intente nuevamente.")
-      setShowDoorTransition(false)
-    } finally {
+      // Simular un tipo de cuenta para la redirección
+      const accountType = username === "admin" ? "admin" : "user" // Ejemplo: 'admin' o 'user'
+
       setIsLoading(false)
+      setShowDoorTransition(false)
+      return { success: true, accountType }
+    } catch (err) {
+      setError("Credenciales inválidas")
+      setIsLoading(false)
+      setShowDoorTransition(false)
+      return { success: false, accountType: null }
     }
   }
 

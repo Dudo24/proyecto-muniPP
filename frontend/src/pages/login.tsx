@@ -4,7 +4,10 @@ import type React from "react"
 import { Eye, EyeOff, User, Lock, Shield } from "lucide-react"
 import { useLogin } from "../hooks/useLogin"
 import { useThemeByTime } from "../hooks/useThemeByTime"
+import { useNavigate } from "react-router-dom" // Importar useNavigate
 import "../styles/animations.css"
+import backgroundImage from "../img/FondoMuniMira.jpg"
+import loginLogo from "../img/loginLogo.webp"
 
 interface FloatingIconProps {
   Icon: typeof Lock
@@ -95,7 +98,7 @@ const DoorTransition: React.FC<{ theme: "day" | "afternoon" | "night" }> = ({ th
   )
 }
 
-export const LoginPage = () => {
+const Login = () => {
   const {
     username,
     setUsername,
@@ -107,17 +110,49 @@ export const LoginPage = () => {
     isLoading,
     showDoorTransition,
     handleLogin,
-    handleKeyPress,
   } = useLogin()
+  const { theme } = useThemeByTime() // Solo desestructurar 'theme'
+  const navigate = useNavigate() // Inicializar useNavigate
 
-  const { theme: themeByTime } = useThemeByTime()
+  // Definir getThemeClasses aquí
+  const getThemeClasses = () => {
+    switch (theme) {
+      case "day":
+        return "from-blue-400 to-blue-600"
+      case "afternoon":
+        return "from-orange-400 to-orange-600"
+      case "night":
+        return "from-gray-800 to-gray-900"
+      default:
+        return "from-gray-800 to-gray-900"
+    }
+  }
+
+  const onLogin = async () => {
+    const result = await handleLogin()
+    if (result.success) {
+      navigate("/cargoSeleccion") // Redirigir siempre a la página de usuario
+    }
+  }
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !isLoading) {
+      onLogin()
+    }
+  }
 
   return (
     <>
-      <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-gray-900 via-red-900/30 to-black">
+      <div className={`relative min-h-screen overflow-hidden ${getThemeClasses()}`}>
         <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-red-950/80 via-black to-black" />
-          <div className="absolute inset-0 opacity-15 animate-grid-move">
+          <div
+            className="absolute inset-0"
+            style={{ backgroundImage: `url(${backgroundImage})`, backgroundSize: 'cover', backgroundPosition: 'center', filter: `brightness(50%)` }}
+          />
+          {/* <div className="absolute inset-0 bg-red-950/80" /> */}
+          {/* <div className="absolute inset-0 bg-gradient-to-br from-black to-black" /> */}
+          {/* <div className="absolute inset-0 bg-red-950/20" /> */}
+          {/* <div className="absolute inset-0 opacity-15 animate-grid-move">
             <div
               className="absolute inset-0"
               style={{
@@ -125,7 +160,7 @@ export const LoginPage = () => {
                 backgroundSize: "60px 60px",
               }}
             />
-          </div>
+          </div> */}
           <div className="absolute inset-0">
             <div className="absolute top-1/4 -left-1/4 w-[600px] h-[600px] bg-red-600/8 rounded-full blur-[120px]" />
             <div className="absolute bottom-1/4 -right-1/4 w-[600px] h-[600px] bg-red-500/8 rounded-full blur-[120px]" />
@@ -160,12 +195,11 @@ export const LoginPage = () => {
               <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-red-400/5 rounded-full blur-3xl" />
 
               <div className="relative z-10">
-                <div className="text-center mb-8">
-                  <div className="inline-block w-24 h-24 bg-gradient-to-br from-red-600 to-red-700 rounded-lg flex items-center justify-center shadow-lg">
-                    <Shield className="text-white w-14 h-14" />
+                <div className="flex justify-center mb-4">
+                  <div className="w-24 h-24 bg-red-600 rounded-lg flex items-center justify-center">
+                    <img src={loginLogo} alt="Login Logo" className="w-16 h-16" />
                   </div>
                 </div>
-
                 <h1 className="text-3xl font-bold text-center text-gray-900 mb-1">Municipalidad de Puente Piedra</h1>
                 <p className="text-center text-gray-600 text-sm mb-8">
                   Autenticación de Usuarios - Oficina de Tecnologías de Información
@@ -217,7 +251,7 @@ export const LoginPage = () => {
                   {error && <p className="text-red-600 text-sm text-center font-medium animate-pulse">{error}</p>}
 
                   <button
-                    onClick={handleLogin}
+                    onClick={onLogin}
                     disabled={isLoading}
                     className="relative w-full py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 rounded-lg text-white font-bold text-base tracking-wide uppercase overflow-hidden group disabled:cursor-not-allowed disabled:opacity-90 mt-6 transition-all shadow-lg hover:shadow-red-600/30"
                   >
@@ -243,9 +277,11 @@ export const LoginPage = () => {
           </div>
         )}
 
-        {showDoorTransition && <DoorTransition theme={themeByTime as any} />}
+        {showDoorTransition && <DoorTransition theme={theme} />}
       </div>
     </>
   )
 }
+
+export default Login
 

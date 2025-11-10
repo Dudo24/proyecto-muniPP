@@ -18,22 +18,27 @@ export const CargoCard = ({ nombre, abreviatura, isSelected, onClick }: CargoCar
       whileTap={{ scale: 0.98 }}
       onClick={onClick}
       className={`
-        p-4 rounded-lg cursor-pointer transition-all duration-300
-        flex items-center gap-3 min-h-24
+        p-5 rounded-lg cursor-pointer transition-all duration-300 h-full
+        flex flex-col justify-center gap-2
         ${
           isSelected
-            ? "bg-gradient-to-r from-red-50 to-red-100 border-2 border-red-600 shadow-lg"
-            : "bg-white border border-gray-200 hover:border-red-400 hover:shadow-md"
+            ? "bg-white border-2 border-red-500 shadow-md"
+            : "bg-white border border-gray-300 hover:border-red-400 hover:shadow-sm"
         }
       `}
     >
-      <div className="flex-shrink-0">
-        <Building2 className={`w-8 h-8 ${isSelected ? "text-red-600" : "text-gray-400"}`} />
+      <div className="flex items-flex-start gap-3">
+        <div className="flex-shrink-0 bg-red-100 rounded-full p-3">
+          <Building2 className="w-5 h-5 text-red-500" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-sm font-bold text-gray-900 leading-tight">{abreviatura}</p>
+          <p className="text-xs text-gray-600 font-medium">Cargo</p>
+        </div>
       </div>
-      <div className="flex-1 min-w-0">
-        <h3 className="text-sm font-semibold text-gray-900 line-clamp-2">{nombre}</h3>
-        <p className={`text-xs ${isSelected ? "text-red-600 font-semibold" : "text-gray-500"}`}>{abreviatura}</p>
-      </div>
+      <p className="text-xs text-gray-700 line-clamp-2 leading-tight">{nombre}</p>
     </motion.div>
   )
 }
+
+
